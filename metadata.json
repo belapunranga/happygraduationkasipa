@@ -1,0 +1,6 @@
+{
+  "name": "Graduation Pixel Retro",
+  "description": "Graduation template website with a cute retro pixel game aesthetic inspired by Sonic and Amy Rose.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

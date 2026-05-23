@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Happy Graduation, Kak Afwan</title>
+    <!-- Connect the style layout sheet -->
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <!-- Permanent background canvas for gold rings and heart drops -->
+    <canvas id="particles-canvas"></canvas>
+
+    <!-- Retro stage checkerboard/iris transitions overlay strip -->
+    <div id="scene-transition-loader" class="hidden">
+      <div class="transition-strip">
+        <div class="transition-tile-block blue"></div>
+        <div class="transition-tile-block pink"></div>
+        <div class="transition-tile-block"></div>
+        <div class="transition-tile-block blue"></div>
+        <div class="transition-tile-block pink"></div>
+      </div>
+      <div class="transition-strip">
+        <div class="transition-tile-block"></div>
+        <div class="transition-tile-block blue"></div>
+        <div class="transition-tile-block pink"></div>
+        <div class="transition-tile-block"></div>
+        <div class="transition-tile-block blue"></div>
+      </div>
+      <div class="transition-strip">
+        <div class="transition-tile-block pink"></div>
+        <div class="transition-tile-block"></div>
+        <div class="transition-tile-block blue"></div>
+        <div class="transition-tile-block pink"></div>
+        <div class="transition-tile-block"></div>
+      </div>
+    </div>
+
+    <!-- ==========================================================================
+         SCENE 1: THE RETRO OPENING / LAUNCH SCREEN
+         ========================================================================== -->
+    <div id="start-scene" class="scene">
+      <div class="start-grid-bg"></div>
+      
+      <div class="menu-container">
+        <div class="sonic-badge">YOU RECEIVED A MESSAGE!</div>
+        
+        <h1 class="retro-logo">
+          <span class="logo-happy">HAPPY</span>
+          <span class="logo-grad">GRADUATION!</span>
+        </h1>
+        
+        <div class="logo-subtitle">Kak Afwan!</div>
+        
+        <!-- Beautiful pulsing open envelope icon -->
+        <div class="envelope-pulse" id="pixel-envelope-icon">
+          <svg width="100" height="80" viewBox="0 0 15 12" fill="none" style="filter: drop-shadow(0 0 12px var(--amy-pink-glow));">
+            <rect x="0" y="0" width="15" height="12" fill="#000" />
+            <rect x="1" y="1" width="13" height="10" fill="#fafafc" />
+            <path d="M 1 1 L 7 6 L 13 1" fill="none" stroke="#000" stroke-width="1.2" />
+            <path d="M 1 10 L 5 6" fill="none" stroke="#8a8a9a" stroke-width="1" />
+            <path d="M 13 10 L 9 6" fill="none" stroke="#8a8a9a" stroke-width="1" />
+            
+            <!-- Red pink heart seal -->
+            <rect x="6" y="5" width="3" height="3" fill="#000" />
+            <rect x="7" y="6" width="1" height="1" fill="#FF66B2" />
+            <rect x="6" y="5" width="1" height="1" fill="#0054B6" />
+            <rect x="8" y="5" width="1" height="1" fill="#0054B6" />
+            <rect x="7" y="5" width="1" height="1" fill="#FF66B2" />
+          </svg>
+        </div>
+
+        <div class="press-start">▲ CLICK TO OPEN THE LETTER 💌 ▲</div>
+        
+        <button id="start-game-btn" class="pixel-btn" style="width: 250px; animation: breathe 1.5s infinite alternate ease-in-out;">
+          START READING
+        </button>
+      </div>
+    </div>
+
+    <!-- ==========================================================================
+         SCENE 2: THE MAIN WISUDA LETTERS CORE (HUD + GAMEBOARD)
+         ========================================================================== -->
+    <div id="game-scene" class="scene hidden">
+      <!-- Upper controls bar -->
+      <header class="game-header">
+        <div class="header-title-hud">
+          GRADUATION OF: <span>ARZATA</span>
+        </div>
+        <div>
+          <button id="mute-btn" class="playing">▶ PLAY MUSIC</button>
+        </div>
+      </header>
+
+      <!-- Main body letter space -->
+      <main class="letter-display-viewport">
+        <div class="gorgeous-letter-board">
+          
+          <div class="letter-board-decor">
+            <span class="sonic-label">💙 SONIC_MODE: COOL</span>
+            <span>★ VI ★</span>
+            <span style="color: var(--amy-pink-glow)">💖 AMY_MODE: LOVELY</span>
+          </div>
+
+          <!-- Pure digital paper layout contents -->
+          <div class="letter-context-box">
+            <h2 class="letter-main-title">Happy Graduation!</h2>
+            <div class="letter-subtitle" id="target-recipient-subtitle">SONIC AMYROSES</div>
+            
+            <div class="recipient-pill-banner">
+              RECIPIENT: <span id="target-recipient-name">Loader...</span>
+            </div>
+
+            <!-- Dialogue box typewriter window -->
+            <div class="cozy-retro-textpad">
+              <p id="dialog-typing-text"></p>
+            </div>
+
+            <!-- Accent labels -->
+            <div class="decorative-footer-bar">
+              <span id="target-current-time" style="color:var(--gold-ring); font-size:11px; font-weight:bold;">TIME: 00:00:00</span>
+              <div class="stage-clear-badge">STORY COMPLETED</div>
+            </div>
+          </div>
+
+        </div>
+      </main>
+
+      <!-- Bottom Grass/Dirt horizontal scroll footer with Running Sonic and Amy Rose -->
+      <aside class="green-hill-running-floor">
+        <div class="green-hill-grass"></div>
+        <div class="green-hill-soil"></div>
+        
+        <div class="runners-track">
+          <!-- Bouncing running Sonic character vector SVG -->
+          <div class="runner-sprite sonic">
+            <svg viewBox="0 0 24 24" fill="none" width="44" height="44" style="filter: drop-shadow(2px 2px 0px #000)">
+              <path d="M2 12l2-4 4-4 4 1 6 3s4 4 1 7l-3 4-8-3-6-4z" fill="#0054B6" />
+              <path d="M6 14C8 14 10 11 12 11S13 13 14 13C12 15 10 16 8 16" fill="#ffcc80" />
+              <path d="M10 20h4v2h-4v-2z" fill="#f44336" />
+              <path d="M6 19h3v2H6v-2z" fill="#f44336" />
+              <path d="M10 19h4v1h-4v-1z" fill="#FFD700" />
+              <path d="M6 18h3v1H6v-1z" fill="#FFD700" />
+              <ellipse cx="14" cy="9" rx="1.5" ry="3" fill="#fff" />
+              <ellipse cx="14" cy="9" rx="0.7" ry="1.5" fill="#000" />
+              <polygon points="12,2 18,4 12,6 6,4" fill="#000" />
+              <line x1="12" y1="4" x2="12" y2="7" stroke="#000" stroke-width="1.5" />
+              <rect x="11" y="6" width="2" height="1" fill="#FFD700" />
+            </svg>
+          </div>
+
+          <!-- Bouncing running Amy Rose character vector SVG -->
+          <div class="runner-sprite amy">
+            <svg viewBox="0 0 24 24" fill="none" width="44" height="44" style="filter: drop-shadow(2px 2px 0px #000)">
+              <path d="M2 12l2-4 4-4 4 1 6 3s4 4 1 7l-3 4-8-3-6-4z" fill="#FF66B2" />
+              <path d="M6 7l8 3" stroke="#f44336" stroke-width="2" />
+              <path d="M6 14C8 14 10 11 12 11S13 13 14 13C12 15 10 16 8 16" fill="#ffcc80" />
+              <path d="M10 20h4v2h-4v-2z" fill="#f44336" />
+              <path d="M10 19h4v1h-4v-1z" fill="#fff" />
+              <path d="M6 19h3v2H6v-2z" fill="#f44336" />
+              <path d="M6 18h3v1H6v-1z" fill="#fff" />
+              <ellipse cx="14" cy="9" rx="1.5" ry="3" fill="#fff" />
+              <ellipse cx="14" cy="9" rx="0.7" ry="1.5" fill="#00e676" />
+              <polygon points="12,2 18,4 12,6 6,4" fill="#000" />
+              <line x1="12" y1="4" x2="12" y2="7" stroke="#000" stroke-width="1.5" />
+              <rect x="11" y="6" width="2" height="1" fill="#FFD700" />
+            </svg>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Persistent ending credentials bar -->
+      <footer class="game-footer">
+        <span class="footer-quote">THE ADVENTURE CONTINUES...</span>
+        <span class="footer-credits">Made with 💖</span>
+      </footer>
+    </div>
+
+    <!-- Core Module Logic -->
+    <script type="module" src="/script.js"></script>
+  </body>
+</html>
